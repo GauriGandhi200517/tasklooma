@@ -1,0 +1,16 @@
+{
+  "name": "tasklooma",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "AI-assisted team request and approval workspace",
+  "scripts": {
+    "start": "node scripts/local.mjs",
+    "test": "node --test",
+    "cf:dev": "wrangler dev",
+    "cf:migrate": "wrangler d1 migrations apply tasklooma-db --remote",
+    "cf:deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "engines": {"node": ">=22.13.0"}
+}
