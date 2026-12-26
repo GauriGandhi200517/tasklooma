@@ -171,13 +171,13 @@ The 13 automated Node/SQLite tests cover registration and token storage, login/l
 
 Independent local browser QA (Chromium/Playwright) passed 16 checks including registration, six themes, input escaping, filters, AI-unavailable display, invitation, owner approval, member completion, live metrics, audit, sign out/in and a 390px mobile layout. Wrangler 4.177.0 successfully completed a deployment dry-run and applied the migration to a local D1 instance. A separate local Miniflare/workerd test against the D1 binding passed registration, request creation, owner approval + assignment, completion and audit persistence.
 
-**AI test distinction:** tests validate the adapter's contract using explicit stubs; they do not claim a live model response. Cloudflare confirmed a real deployment with D1, AI and static asset bindings; the database migration applied successfully. The live app URL is above. End-to-end live inference could not yet be verified because the test environment could not connect to the public Workers endpoint. Local behavior and stub tests passed.
+**AI test distinction:** tests validate the adapter's contract using explicit stubs; they do not claim a live model response. Cloudflare confirmed deployment with D1, AI and static asset bindings, and the database migration applied successfully. **Production verified on 26 December 2026:** the unauthenticated public landing page and authenticated workspace creation worked. A synthetic WiFi outage request persisted in D1; live Gemma 4 26B classified it as IT / High, the owner reviewed and approved it, and the read-only assistant correctly reported the saved High / Approved status. The audit trail recorded the decision; QA signed out and the synthetic workspace was removed. These checks demonstrate actual cloud inference and persistence, not a simulated response. Model output may vary.
 
 ## 🧭 Next steps
 
 - Add owner-controlled member deactivation, access key rotation and account/workspace deletion.
 - Add retention/export policies, a richer SLA dashboard, configurable categories and notifications with human approval.
-- Verify cloud inference quality, latency, quota and security in real production tests.
+- Expand live inference quality, latency, quota and security tests beyond the verified synthetic workflow.
 - Introduce webhooks only with explicit authorization and signed events.
 
 ## 💜 About the creator
